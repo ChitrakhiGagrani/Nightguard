@@ -17,8 +17,31 @@ export async function runNightGuardWorkflow() {
     steps: {
       input: inputStep(),
       audit: toolStep({ name: 'audit', run: audit }),
-      fix: toolStep({ name: 'fix', run: fix }),
-      gatekeep: toolStep({ name: 'gatekeep', run: gatekeep }),
+      fix: toolStep({
+        name: 'fix',
+        run: async (issue) => {
+          if (!issue) {
+            log('WORKFLOW', 'SKIP', 'No open issue found; skipping fix.');
+            return { skipped: true, success: false, issue: null };
+          }
+          return fix(issue);
+        }
+      }),
+      gatekeep: toolStep({
+        name: 'gatekeep',
+        run: async (fixResult) => {
+          if (!fixResult || fixResult.skipped) {
+            return { outcome: 'SKIPPED', reason: 'No issue to verify' };
+          }
+          if (!fixResult.success) {
+            return { outcome: 'FAILED', reason: fixResult.error || 'Fix step failed' };
+          }
+          return gatekeep(fixResult.issue, {
+            branchName: fixResult.branchName,
+            baseBranch: fixResult.baseBranch
+          });
+        }
+      }),
       output: outputStep()
     },
     graph: [
@@ -37,7 +60,7 @@ export async function runNightGuardWorkflow() {
 
   try {
     const result = await runner.run(workflow, {});
-    log('WORKFLOW', 'COMPLETE', `Workflow finished`);
+    log('WORKFLOW', 'COMPLETE', 'Workflow finished');
     return result;
   } catch (error) {
     log('WORKFLOW', 'ERROR', `Workflow crashed: ${error.message}`);
