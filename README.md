@@ -3,14 +3,15 @@
 NightGuard is an automated maintenance system designed to tackle tech debt unattended. It utilizes three specialized agents to maintain codebase health.
 
 ## The Crew
-- **Auditor Agent**: Identifies open issues from `sandbox-app/issues.json`.
+- **Auditor Agent**: Fetches open issues from **SonarQube Cloud** (with `sandbox-app/issues.json` as an offline fallback).
 - **Fixer Agent**: Handles file backups and safely delegates code-level fixes to the Tirion CLI (`tirion --prompt`).
 - **Gatekeeper Agent**: Validates fixes by running tests; automatically rolls back if tests fail.
 
 ## Setup
 1. `npm install`
-2. Create a `.env` file (e.g., `CHECK_INTERVAL_MS=600000`).
-3. Start the system: `npm start`
+2. Set environment variables (optional, e.g., `CHECK_INTERVAL_MS=600000`).
+3. Run tests: `npm test` (10/10 passing).
+4. Start the system: `npm start`
 
 ## Crash Recovery
 NightGuard includes a robust checkpoint system. If the process is interrupted (e.g., power loss), it will automatically resume from the last completed step upon restart.
