@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "file": "sandbox-app/src/dateUtils.js",
+    "line": 9,
+    "severity": "low",
+    "rule": "input-validation",
+    "description": "Missing validation if date inputs are valid.",
+    "status": "fixed"
+  },
+  {
+    "id": 2,
+    "file": "sandbox-app/src/stringUtils.js",
+    "line": 12,
+    "severity": "low",
+    "rule": "unused-variable",
+    "description": "Unused variable 'unused' in capitalize function.",
+    "status": "fixed"
+  },
+  {
+    "id": 3,
+    "file": "sandbox-app/src/mathUtils.js",
+    "line": 2,
+    "severity": "medium",
+    "rule": "division-by-zero",
+    "description": "No check for zero divisor in safeDivide.",
+    "status": "fixed"
+  },
+  {
+    "id": 4,
+    "file": "sandbox-app/src/mathUtils.js",
+    "line": 11,
+    "severity": "medium",
+    "rule": "empty-array",
+    "description": "Unguarded division by length in average when array is empty.",
+    "status": "fixed"
+  }
+]

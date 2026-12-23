@@ -1,0 +1,359 @@
+[2026-12-22T21:12:20.419Z] [MAIN] [LOOP] Starting shift loop
+[2026-12-22T21:12:20.425Z] [MAIN] [START] Processing job 1797973940425
+[2026-12-22T21:12:20.429Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T21:12:20.431Z] [AUDITOR] [SELECT] Selected issue #1: Missing validation if date inputs are valid.
+[2026-12-22T21:12:20.435Z] [FIXER] [START] Attempting to fix issue #1
+[2026-12-22T21:12:20.438Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\dateUtils.js.bak
+[2026-12-22T21:12:50.463Z] [FIXER] [ERROR] Fix failed for #1: spawnSync C:\WINDOWS\system32\cmd.exe ETIMEDOUT
+[2026-12-22T21:14:45.058Z] [MAIN] [SHUTDOWN] Shutting down gracefully...
+[2026-12-22T21:15:06.004Z] [MAIN] [RESUME] Detected previous incomplete jobs.
+[2026-12-22T21:15:06.009Z] [MAIN] [LOOP] Starting shift loop
+[2026-12-22T21:15:06.011Z] [MAIN] [START] Processing job 1797974106011
+[2026-12-22T21:15:06.016Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T21:15:06.018Z] [AUDITOR] [SELECT] Selected issue #1: Missing validation if date inputs are valid.
+[2026-12-22T21:15:06.024Z] [FIXER] [START] Attempting to fix issue #1
+[2026-12-22T21:15:06.026Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\dateUtils.js.bak
+[2026-12-22T21:15:54.168Z] [FIXER] [SUCCESS] Fix command executed for #1
+[2026-12-22T21:15:54.172Z] [GATEKEEPER] [START] Validating fix for #1
+[2026-12-22T21:15:55.288Z] [GATEKEEPER] [PASSED] Fix #1 verified.
+[2026-12-22T21:25:55.320Z] [MAIN] [START] Processing job 1797974755320
+[2026-12-22T21:25:55.332Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T21:25:55.335Z] [AUDITOR] [SELECT] Selected issue #2: Unused variable 'unused' in capitalize function.
+[2026-12-22T21:25:55.340Z] [FIXER] [START] Attempting to fix issue #2
+[2026-12-22T21:25:55.342Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\stringUtils.js.bak
+[2026-12-22T21:26:36.017Z] [FIXER] [ERROR] Fix failed for #2: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/stringUtils.js: Unused variable 'unused' in capitalize function."
+tirion: session sess_b196b9990c8c800d
+tool: read_slice, sandbox-app/src/stringUtils.js
+tool: apply_patch, sandbox-app/src/stringUtils.js
+tool: shell, npm test -- sandbox-app/src/stringUtils.js
+tool: shell, npm test -- sandbox-app/src/stringUtils.js, failed: exit 1
+tool: shell, npm test -- sandbox-app/src/stringUtils.js
+tool: shell, npm test -- sandbox-app/src/stringUtils.js, failed: exit 1
+tool: list_dir, .
+tool: read_slice, package.json
+tool: list_dir, sandbox-app
+tool: list_dir, sandbox-app/test
+tool: shell, node --test sandbox-app/test/utils.test.js
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --test
+tool: shell, npm --version && npm test -- --verbose
+tool: shell, npm --version && npm test -- --verbose, failed: exit 1
+tirion: incomplete after 38s, 12 tool calls, 4 failed, 2 files, gemini-3.1-flash-lite, 189,611 input and 874 output tokens, $0.02, session sess_b196b9990c8c800d
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_b196b9990c8c800d`
+
+[2026-12-22T21:36:36.107Z] [MAIN] [START] Processing job 1797975396107
+[2026-12-22T21:36:36.118Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T21:36:36.120Z] [AUDITOR] [SELECT] Selected issue #2: Unused variable 'unused' in capitalize function.
+[2026-12-22T21:36:36.126Z] [FIXER] [START] Attempting to fix issue #2
+[2026-12-22T21:36:36.129Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\stringUtils.js.bak
+[2026-12-22T21:38:17.551Z] [FIXER] [ERROR] Fix failed for #2: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/stringUtils.js: Unused variable 'unused' in capitalize function."
+tirion: session sess_55ce7cbcbe3a3f5e
+tool: read_slice, sandbox-app/src/stringUtils.js
+tool: grep, unused
+tool: shell, npm test -- sandbox-app/src/stringUtils.js
+tool: shell, npm test -- sandbox-app/src/stringUtils.js, failed: exit 1
+tool: list_dir, sandbox-app/src
+tool: list_dir, sandbox-app
+tool: list_dir, sandbox-app/test
+tool: read_slice, sandbox-app/test/utils.test.js
+tool: shell, npm test sandbox-app/test/utils.test.js
+tool: shell, npm test sandbox-app/test/utils.test.js, failed: exit 1
+tool: shell, npm run test
+tool: shell, npm run test, failed: exit 1
+tool: read_slice, package.json
+tool: shell, node --test sandbox-app/test/utils.test.js
+tool: read_slice, sandbox-app/src/stringUtils.js
+tool: apply_patch, sandbox-app/src/stringUtils.js
+tool: shell, node --test sandbox-app/test/utils.test.js
+tool: shell, node --test sandbox-app/test/utils.test.js, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, sandbox-app/src/stringUtils.js, failed: search text was not found
+tool: grep, unused
+tool: shell, dir sandbox-app/src/stringUtils.js
+tool: shell, Select-String -Path sandbox-app/src/stringUtils.js -Pattern "unused"
+tirion: provider retry 1, rate limited, retrying in 42s, You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goog…
+tool: shell, Get-Content sandbox-app/src/stringUtils.js
+tool: resolve_edit_failure
+tool: shell, npm run test
+tool: shell, npm run test, failed: exit 1
+tool: shell, node --test
+tirion: incomplete after 1m 37s, 21 tool calls, 5 failed, 3 files, gemini-3.1-flash-lite, 328,318 input and 1,210 output tokens, $0.03, session sess_55ce7cbcbe3a3f5e
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm run test` still fails, continue it in the session with `tirion --resume sess_55ce7cbcbe3a3f5e`
+
+[2026-12-22T21:48:17.556Z] [MAIN] [START] Processing job 1797976097556
+[2026-12-22T21:48:17.564Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T21:48:17.565Z] [AUDITOR] [SELECT] Selected issue #2: Unused variable 'unused' in capitalize function.
+[2026-12-22T21:48:17.571Z] [FIXER] [START] Attempting to fix issue #2
+[2026-12-22T21:48:17.573Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\stringUtils.js.bak
+[2026-12-22T21:50:00.914Z] [FIXER] [SUCCESS] Fix command executed for #2
+[2026-12-22T21:50:00.918Z] [GATEKEEPER] [START] Validating fix for #2
+[2026-12-22T21:50:02.854Z] [GATEKEEPER] [PASSED] Fix #2 verified.
+[2026-12-22T22:00:02.869Z] [MAIN] [START] Processing job 1797976802869
+[2026-12-22T22:00:02.878Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:00:02.880Z] [AUDITOR] [SELECT] Selected issue #3: No check for zero divisor in safeDivide.
+[2026-12-22T22:00:02.884Z] [FIXER] [START] Attempting to fix issue #3
+[2026-12-22T22:00:02.887Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:00:26.882Z] [FIXER] [SUCCESS] Fix command executed for #3
+[2026-12-22T22:00:26.886Z] [GATEKEEPER] [START] Validating fix for #3
+[2026-12-22T22:00:27.968Z] [GATEKEEPER] [PASSED] Fix #3 verified.
+[2026-12-22T22:10:27.991Z] [MAIN] [START] Processing job 1797977427991
+[2026-12-22T22:10:28.001Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:10:28.005Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T22:10:28.009Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T22:10:28.011Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:11:44.686Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_36d50d3ea4e0fdb3
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_36d50d3ea4e0fdb3
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_36d50d3ea4e0fdb3`
+
+[2026-12-22T22:21:44.708Z] [MAIN] [START] Processing job 1797978104708
+[2026-12-22T22:21:44.714Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:21:44.715Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T22:21:44.720Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T22:21:44.722Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:23:01.853Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_48898c12efef0c3a
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_48898c12efef0c3a
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_48898c12efef0c3a`
+
+[2026-12-22T22:33:01.858Z] [MAIN] [START] Processing job 1797978781858
+[2026-12-22T22:33:01.866Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:33:01.869Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T22:33:01.877Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T22:33:01.879Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:34:16.776Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_325bf8d4e0cefae2
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 12s, no tool calls, gemini-3.1-flash-lite, session sess_325bf8d4e0cefae2
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 72s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_325bf8d4e0cefae2`
+
+[2026-12-22T22:44:16.793Z] [MAIN] [START] Processing job 1797979456793
+[2026-12-22T22:44:16.800Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:44:16.801Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T22:44:16.807Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T22:44:16.809Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:45:21.200Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_0268cf0c9f7e0d51
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 02s, no tool calls, gemini-3.1-flash-lite, session sess_0268cf0c9f7e0d51
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 62s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_0268cf0c9f7e0d51`
+
+[2026-12-22T22:55:21.207Z] [MAIN] [START] Processing job 1797980121207
+[2026-12-22T22:55:21.215Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T22:55:21.217Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T22:55:21.222Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T22:55:21.224Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T22:56:37.140Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_03f951c3bf5f7408
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 13s, no tool calls, gemini-3.1-flash-lite, session sess_03f951c3bf5f7408
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_03f951c3bf5f7408`
+
+[2026-12-22T23:06:37.162Z] [MAIN] [START] Processing job 1797980797162
+[2026-12-22T23:06:37.168Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T23:06:37.170Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T23:06:37.177Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T23:06:37.180Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T23:07:41.635Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_f87ce2df19866e7b
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 02s, no tool calls, gemini-3.1-flash-lite, session sess_f87ce2df19866e7b
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 61s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_f87ce2df19866e7b`
+
+[2026-12-22T23:17:41.640Z] [MAIN] [START] Processing job 1797981461640
+[2026-12-22T23:17:41.650Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T23:17:41.652Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T23:17:41.659Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T23:17:41.663Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T23:18:59.382Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_7040f40010565ab2
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 15s, no tool calls, gemini-3.1-flash-lite, session sess_7040f40010565ab2
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 75s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_7040f40010565ab2`
+
+[2026-12-22T23:28:59.402Z] [MAIN] [START] Processing job 1797982139402
+[2026-12-22T23:28:59.410Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T23:28:59.412Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T23:28:59.419Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T23:28:59.422Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T23:30:17.703Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_e4078db54da89b34
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 15s, no tool calls, gemini-3.1-flash-lite, session sess_e4078db54da89b34
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 75s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_e4078db54da89b34`
+
+[2026-12-22T23:40:17.732Z] [MAIN] [START] Processing job 1797982817732
+[2026-12-22T23:40:17.740Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T23:40:17.743Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T23:40:17.749Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T23:40:17.751Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T23:41:34.965Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_aa181dd6021c2c25
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_aa181dd6021c2c25
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_aa181dd6021c2c25`
+
+[2026-12-22T23:51:34.981Z] [MAIN] [START] Processing job 1797983494981
+[2026-12-22T23:51:34.990Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-22T23:51:34.992Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-22T23:51:34.996Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-22T23:51:34.998Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-22T23:52:50.391Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_b2516d3ca3dd9efa
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 13s, no tool calls, gemini-3.1-flash-lite, session sess_b2516d3ca3dd9efa
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 72s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_b2516d3ca3dd9efa`
+
+[2026-12-23T00:02:50.406Z] [MAIN] [START] Processing job 1797984170406
+[2026-12-23T00:02:50.416Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:02:50.417Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:02:50.423Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:02:50.426Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T00:04:07.789Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_62f4e16617093167
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 15s, no tool calls, gemini-3.1-flash-lite, session sess_62f4e16617093167
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_62f4e16617093167`
+
+[2026-12-23T00:14:07.805Z] [MAIN] [START] Processing job 1797984847805
+[2026-12-23T00:14:07.815Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:14:07.817Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:14:07.823Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:14:07.825Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T00:15:12.255Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_decc075c07e15868
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 02s, no tool calls, gemini-3.1-flash-lite, session sess_decc075c07e15868
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 62s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_decc075c07e15868`
+
+[2026-12-23T00:25:12.273Z] [MAIN] [START] Processing job 1797985512273
+[2026-12-23T00:25:12.282Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:25:12.284Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:25:12.289Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:25:12.291Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T00:26:31.455Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_7afcc7f9d91bd9a0
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 16s, no tool calls, gemini-3.1-flash-lite, session sess_7afcc7f9d91bd9a0
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 75s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_7afcc7f9d91bd9a0`
+
+[2026-12-23T00:36:31.469Z] [MAIN] [START] Processing job 1797986191468
+[2026-12-23T00:36:31.478Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:36:31.481Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:36:31.486Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:36:31.488Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T00:37:47.164Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_b1a64ac8cbaf67d7
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 13s, no tool calls, gemini-3.1-flash-lite, session sess_b1a64ac8cbaf67d7
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_b1a64ac8cbaf67d7`
+
+[2026-12-23T00:47:47.166Z] [MAIN] [START] Processing job 1797986867166
+[2026-12-23T00:47:47.173Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:47:47.175Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:47:47.181Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:47:47.183Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T00:49:03.303Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_24d1033b5a7f0693
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_24d1033b5a7f0693
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_24d1033b5a7f0693`
+
+[2026-12-23T00:59:03.313Z] [MAIN] [START] Processing job 1797987543313
+[2026-12-23T00:59:03.323Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T00:59:03.326Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T00:59:03.332Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T00:59:03.335Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:00:19.858Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_99f8d6be6685fb98
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_99f8d6be6685fb98
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_99f8d6be6685fb98`
+
+[2026-12-23T01:10:19.870Z] [MAIN] [START] Processing job 1797988219870
+[2026-12-23T01:10:19.880Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T01:10:19.881Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T01:10:19.886Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T01:10:19.889Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:11:37.190Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_301d8a8930bc87b1
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 15s, no tool calls, gemini-3.1-flash-lite, session sess_301d8a8930bc87b1
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_301d8a8930bc87b1`
+
+[2026-12-23T01:21:37.197Z] [MAIN] [START] Processing job 1797988897197
+[2026-12-23T01:21:37.204Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T01:21:37.207Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T01:21:37.212Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T01:21:37.214Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:22:41.307Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_cbfcd8e49486d984
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 01s, no tool calls, gemini-3.1-flash-lite, session sess_cbfcd8e49486d984
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 61s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_cbfcd8e49486d984`
+
+[2026-12-23T01:32:41.329Z] [MAIN] [START] Processing job 1797989561329
+[2026-12-23T01:32:41.338Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T01:32:41.341Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T01:32:41.349Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T01:32:41.351Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:33:56.679Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_eb644267793395a7
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 13s, no tool calls, gemini-3.1-flash-lite, session sess_eb644267793395a7
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 72s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_eb644267793395a7`
+
+[2026-12-23T01:43:56.701Z] [MAIN] [START] Processing job 1797990236701
+[2026-12-23T01:43:56.711Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T01:43:56.715Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T01:43:56.720Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T01:43:56.722Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:45:13.821Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_c5739ecb5ab18b0e
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: failed after 1m 14s, no tool calls, gemini-3.1-flash-lite, session sess_c5739ecb5ab18b0e
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_c5739ecb5ab18b0e`
+
+[2026-12-23T01:55:13.836Z] [MAIN] [START] Processing job 1797990913836
+[2026-12-23T01:55:13.845Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T01:55:13.847Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T01:55:13.852Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T01:55:13.854Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T01:56:17.743Z] [FIXER] [ERROR] Fix failed for #4: Command failed: tirion --prompt "Fix the following issue in sandbox-app/src/mathUtils.js: Unguarded division by length in average when array is empty."
+tirion: session sess_501defc6820a8f9b
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: failed after 1m 01s, no tool calls, gemini-3.1-flash-lite, session sess_501defc6820a8f9b
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 61s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_501defc6820a8f9b`
+
+[2026-12-23T04:29:49.097Z] [MAIN] [START] Processing job 1798000189097
+[2026-12-23T04:29:49.130Z] [AUDITOR] [START] Scanning for issues...
+[2026-12-23T04:29:49.134Z] [AUDITOR] [SELECT] Selected issue #4: Unguarded division by length in average when array is empty.
+[2026-12-23T04:29:49.170Z] [FIXER] [START] Attempting to fix issue #4
+[2026-12-23T04:29:49.192Z] [FIXER] [BACKUP] Backup created at C:\Users\Chitrakshi Gagrani\nightguard\state\backups\mathUtils.js.bak
+[2026-12-23T04:31:29.295Z] [FIXER] [SUCCESS] Fix command executed for #4
+[2026-12-23T04:31:29.312Z] [GATEKEEPER] [START] Validating fix for #4
+[2026-12-23T04:31:31.136Z] [GATEKEEPER] [PASSED] Fix #4 verified.
+[2026-12-23T04:37:48.405Z] [MAIN] [SHUTDOWN] Shutting down gracefully...

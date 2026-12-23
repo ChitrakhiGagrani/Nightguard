@@ -1,0 +1,21 @@
+# NightGuard — Tech Debt & SonarQube Night Crew
+
+NightGuard is an automated maintenance system designed to tackle tech debt unattended. It utilizes three specialized agents to maintain codebase health.
+
+## The Crew
+- **Auditor Agent**: Identifies open issues from `sandbox-app/issues.json`.
+- **Fixer Agent**: Handles file backups and safely delegates code-level fixes to the Tirion CLI (`tirion --prompt`).
+- **Gatekeeper Agent**: Validates fixes by running tests; automatically rolls back if tests fail.
+
+## Setup
+1. `npm install`
+2. Create a `.env` file (e.g., `CHECK_INTERVAL_MS=600000`).
+3. Start the system: `npm start`
+
+## Crash Recovery
+NightGuard includes a robust checkpoint system. If the process is interrupted (e.g., power loss), it will automatically resume from the last completed step upon restart.
+- **Pull-the-Plug Test**: Manually stop the process (Ctrl+C) mid-fix, then restart. Observe `state/checkpoint.json` and logs in `runs/`.
+
+## Logs & Reports
+- **Logs**: Detailed execution logs live in `./runs/night-shift.log`.
+- **Morning Digest**: A summary of work, crashes, and items needing human review is updated in `./MORNING_REPORT.md`.
