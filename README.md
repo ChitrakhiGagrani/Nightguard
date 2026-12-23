@@ -1,5 +1,5 @@
 # NightGuard — Tech Debt & SonarQube Night Crew
-
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=ChitrakhiGagrani_Nightguard&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ChitrakhiGagrani_Nightguard)
 NightGuard is an automated maintenance system designed to tackle tech debt unattended. It utilizes three specialized agents to maintain codebase health.
 
 ## The Crew
