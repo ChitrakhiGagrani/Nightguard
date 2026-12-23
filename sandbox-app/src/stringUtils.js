@@ -1,5 +1,5 @@
 export function slugify(str) {
-  return str.toLowerCase().replace(/ /g, '-');
+  return str.toLowerCase().replaceAll(' ', '-');
 }
 
 export function truncate(str, len) {
@@ -11,6 +11,18 @@ export function capitalize(str) {
 }
 
 export function stripHtml(str) {
-  // Smell: Weak regex for HTML stripping
-  return str.replace(/<[^>]*>/g, '');
+  let result = '';
+  let insideTag = false;
+
+  for (const ch of str) {
+    if (ch === '<') {
+      insideTag = true;
+    } else if (ch === '>') {
+      insideTag = false;
+    } else if (!insideTag) {
+      result += ch;
+    }
+  }
+
+  return result;
 }
