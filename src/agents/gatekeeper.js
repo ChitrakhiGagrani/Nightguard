@@ -1,9 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { log } from '../lib/logger.js';
 
 const ISSUES_PATH = path.resolve(process.cwd(), 'sandbox-app/issues.json');
+const GIT_CMD = process.env.GIT_PATH || 'git';
+const NPM_CMD = process.env.NPM_PATH || (process.platform === 'win32' ? 'npm.cmd' : 'npm');
+
+function isSafeBranchName(name) {
+  return typeof name === 'string' && /^[a-zA-Z0-9._/-]+$/.test(name);
+}
 
 /**
  * Gatekeeper Agent: Runs verification and handles safe rollback.
@@ -13,8 +19,11 @@ export async function gatekeep(issue, context = {}) {
   log('GATEKEEPER', 'START', `Verifying fix for #${issue.id} in ${issue.file}`);
 
   try {
-    // 1. Run full test suite for regression
-    execSync('npm test', { cwd: path.resolve(process.cwd(), 'sandbox-app') });
+    // 1. Run full test suite for regression without spawning a shell
+    execFileSync(NPM_CMD, ['test'], {
+      cwd: path.resolve(process.cwd(), 'sandbox-app'),
+      shell: false
+    });
 
     // 2. Targeted verification: verify target file still exists and is non-empty
     if (!fs.existsSync(targetFile)) {
@@ -38,10 +47,14 @@ export async function gatekeep(issue, context = {}) {
     if (typeof context === 'string' && fs.existsSync(context)) {
       fs.copyFileSync(context, targetFile);
       log('GATEKEEPER', 'ROLLED_BACK', `Tests failed for #${issue.id}. Restored from backup.`);
-    } else if (context && context.branchName && context.baseBranch) {
+    } else if (
+      context &&
+      isSafeBranchName(context.baseBranch) &&
+      isSafeBranchName(context.branchName)
+    ) {
       try {
-        execFileSync('git', ['checkout', context.baseBranch]);
-        execFileSync('git', ['branch', '-D', context.branchName]);
+        execFileSync(GIT_CMD, ['checkout', context.baseBranch], { shell: false });
+        execFileSync(GIT_CMD, ['branch', '-D', context.branchName], { shell: false });
         log('GATEKEEPER', 'ROLLED_BACK', `Tests failed for #${issue.id}. Deleted branch ${context.branchName}.`);
       } catch (rollbackErr) {
         log('GATEKEEPER', 'ERROR', `Git rollback failed for #${issue.id}: ${rollbackErr.message}`);
