@@ -6,7 +6,7 @@
     "severity": "low",
     "rule": "input-validation",
     "description": "Missing validation if date inputs are valid.",
-    "status": "fixed"
+    "status": "open"
   },
   {
     "id": 2,
@@ -15,7 +15,7 @@
     "severity": "low",
     "rule": "unused-variable",
     "description": "Unused variable 'unused' in capitalize function.",
-    "status": "fixed"
+    "status": "open"
   },
   {
     "id": 3,
@@ -24,7 +24,7 @@
     "severity": "medium",
     "rule": "division-by-zero",
     "description": "No check for zero divisor in safeDivide.",
-    "status": "fixed"
+    "status": "open"
   },
   {
     "id": 4,
@@ -33,6 +33,6 @@
     "severity": "medium",
     "rule": "empty-array",
     "description": "Unguarded division by length in average when array is empty.",
-    "status": "fixed"
+    "status": "open"
   }
 ]

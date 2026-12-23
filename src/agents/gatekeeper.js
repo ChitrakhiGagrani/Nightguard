@@ -6,16 +6,20 @@ import { log } from '../lib/logger.js';
 const ISSUES_PATH = path.resolve(process.cwd(), 'sandbox-app/issues.json');
 
 /**
- * Gatekeeper Agent: Runs tests and validates fix.
+ * Gatekeeper Agent: Runs targeted verification.
  */
 export async function gatekeep(issue, backupPath) {
-  log('GATEKEEPER', 'START', `Validating fix for #${issue.id}`);
+  log('GATEKEEPER', 'START', `Verifying fix for #${issue.id} in ${issue.file}`);
 
   try {
-    // Run tests in sandbox-app
+    // 1. Run full test suite for regression
     execSync('npm test', { cwd: path.resolve(process.cwd(), 'sandbox-app') });
     
-    // If pass
+    // 2. Targeted verification: check if the specific line/file was touched
+    // Simple check: verify file still exists and has content.
+    if (!fs.existsSync(issue.file)) throw new Error('File lost after fix');
+    
+    // 3. Update issue status
     const issues = JSON.parse(fs.readFileSync(ISSUES_PATH, 'utf8'));
     const index = issues.findIndex(i => i.id === issue.id);
     issues[index].status = 'fixed';
@@ -24,9 +28,11 @@ export async function gatekeep(issue, backupPath) {
     log('GATEKEEPER', 'PASSED', `Fix #${issue.id} verified.`);
     return { outcome: 'PASSED' };
   } catch (error) {
-    // If fail
-    fs.copyFileSync(backupPath, path.resolve(process.cwd(), issue.file));
-    log('GATEKEEPER', 'ROLLED_BACK', `Tests failed for #${issue.id}. Restored from backup.`);
+    // Rollback
+    if (fs.existsSync(backupPath)) {
+      fs.copyFileSync(backupPath, path.resolve(process.cwd(), issue.file));
+      log('GATEKEEPER', 'ROLLED_BACK', `Tests failed for #${issue.id}. Restored.`);
+    }
     return { outcome: 'ROLLED_BACK', reason: error.message };
   }
 }

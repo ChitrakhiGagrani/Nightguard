@@ -20,7 +20,7 @@ export function loadState() {
   } catch (error) {
     console.error('Failed to load state:', error);
   }
-  return { jobs: {} };
+  return { activeJob: null, jobs: {} };
 }
 
 export function saveState(state) {
@@ -30,21 +30,45 @@ export function saveState(state) {
   fs.renameSync(TEMP_FILE, CHECKPOINT_FILE);
 }
 
-export function updateStep(jobId, step, data = {}) {
+/**
+ * Initializes a new job in the state.
+ */
+export function startJob(jobId, issue) {
   const state = loadState();
-  if (!state.jobs[jobId]) {
-    state.jobs[jobId] = { steps: [] };
-  }
-  state.jobs[jobId].steps.push({ step, timestamp: new Date().toISOString(), data });
+  state.activeJob = {
+    id: jobId,
+    issue,
+    stage: 'START',
+    data: {}
+  };
+  state.jobs[jobId] = { issue, stages: [] };
   saveState(state);
 }
 
-export function markComplete(jobId, result) {
+/**
+ * Updates the current stage of the active job.
+ */
+export function updateStage(stage, data = {}) {
   const state = loadState();
-  if (state.jobs[jobId]) {
-    state.jobs[jobId].completed = true;
-    state.jobs[jobId].result = result;
-    state.jobs[jobId].finishedAt = new Date().toISOString();
+  if (!state.activeJob) return;
+  
+  state.activeJob.stage = stage;
+  state.activeJob.data = { ...state.activeJob.data, ...data };
+  
+  state.jobs[state.activeJob.id].stages.push({ stage, timestamp: new Date().toISOString() });
+  saveState(state);
+}
+
+/**
+ * Marks the active job as complete and clears active state.
+ */
+export function markComplete(result) {
+  const state = loadState();
+  if (state.activeJob) {
+    state.jobs[state.activeJob.id].completed = true;
+    state.jobs[state.activeJob.id].result = result;
+    state.jobs[state.activeJob.id].finishedAt = new Date().toISOString();
+    state.activeJob = null;
     saveState(state);
   }
 }
@@ -52,6 +76,7 @@ export function markComplete(jobId, result) {
 export default {
   loadState,
   saveState,
-  updateStep,
+  startJob,
+  updateStage,
   markComplete
 };

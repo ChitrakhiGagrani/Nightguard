@@ -1,49 +1,55 @@
 import { log } from './lib/logger.js';
-import { loadState, updateStep, markComplete } from './lib/checkpoint.js';
+import { loadState, startJob, updateStage, markComplete } from './lib/checkpoint.js';
 import { audit } from './agents/auditor.js';
 import { fix } from './agents/fixer.js';
 import { gatekeep } from './agents/gatekeeper.js';
 import { updateReport } from './lib/reporter.js';
 import fs from 'node:fs';
-import path from 'node:path';
 
 const CHECK_INTERVAL = parseInt(process.env.CHECK_INTERVAL_MS || '600000', 10);
 let stats = { totalJobs: 0, fixed: 0, rolledBack: 0, crashes: 0, runtime: 0, needsReview: [] };
 
 async function runJob() {
   const state = loadState();
-  const jobId = Date.now().toString();
-  
-  log('MAIN', 'START', `Processing job ${jobId}`);
-  
-  // Step 1: Audit
-  updateStep(jobId, 'AUDIT');
-  const issue = await audit();
-  if (!issue) return;
+  let job = state.activeJob;
 
-  // Step 2: Fix
-  updateStep(jobId, 'FIX', { issueId: issue.id });
-  const fixResult = await fix(issue);
-  if (!fixResult.success) {
-    updateReport({ ...stats, crashes: stats.crashes + 1, needsReview: [...stats.needsReview, { id: issue.id, reason: 'Fix failed' }] });
-    return;
+  if (!job) {
+    const issue = await audit();
+    if (!issue) return;
+    const jobId = Date.now().toString();
+    startJob(jobId, issue);
+    job = loadState().activeJob;
   }
 
-  // Step 3: Gatekeep
-  updateStep(jobId, 'GATEKEEPER', { issueId: issue.id });
-  const gateResult = await gatekeep(issue, fixResult.backupPath);
-  
-  if (gateResult.outcome === 'PASSED') {
-    stats.fixed++;
-  } else {
-    stats.rolledBack++;
-    stats.needsReview.push({ id: issue.id, reason: gateResult.reason });
+  log('MAIN', 'RESUME', `Resuming job ${job.id} from stage ${job.stage}`);
+
+  // Stage: FIX
+  if (job.stage === 'START' || job.stage === 'AUDIT') {
+    updateStage('FIX');
+    const fixResult = await fix(job.issue);
+    if (!fixResult.success) {
+      updateReport({ ...stats, crashes: stats.crashes + 1, needsReview: [...stats.needsReview, { id: job.issue.id, reason: 'Fix failed' }] });
+      return;
+    }
+    job.data = { ...job.data, backupPath: fixResult.backupPath };
   }
 
-  markComplete(jobId, gateResult.outcome);
-  stats.totalJobs++;
-  updateReport(stats);
-  fs.writeFileSync('./runs/run-summary.json', JSON.stringify(stats, null, 2));
+  // Stage: GATEKEEPER
+  if (job.stage === 'FIX') {
+    updateStage('GATEKEEPER', job.data);
+    const gateResult = await gatekeep(job.issue, job.data.backupPath);
+    
+    if (gateResult.outcome === 'PASSED') {
+      stats.fixed++;
+    } else {
+      stats.rolledBack++;
+      stats.needsReview.push({ id: job.issue.id, reason: gateResult.reason });
+    }
+    markComplete(gateResult.outcome);
+    stats.totalJobs++;
+    updateReport(stats);
+    fs.writeFileSync('./runs/run-summary.json', JSON.stringify(stats, null, 2));
+  }
 }
 
 function shutdown() {
@@ -64,9 +70,9 @@ async function loop() {
 
 // Startup check
 const state = loadState();
-if (Object.keys(state.jobs).length > 0) {
+if (state.activeJob) {
   stats.crashes++;
-  log('MAIN', 'RESUME', 'Detected previous incomplete jobs.');
+  log('MAIN', 'RESUME', `Detected incomplete job ${state.activeJob.id}. Resuming...`);
 }
 
 loop().catch(err => {
