@@ -10,13 +10,12 @@ export function clamp(val, min, max) {
 }
 
 export function average(arr) {
-  if (arr.length === 0) {
+  if (!arr || arr.length === 0) {
     return 0;
   }
   return arr.reduce((a, b) => a + b) / arr.length;
 }
 
 export function percentageChange(oldVal, newVal) {
-  // Smell: Duplicated logic found in safeDivide
-  return ((newVal - oldVal) / oldVal) * 100;
+  return safeDivide(newVal - oldVal, oldVal) * 100;
 }
